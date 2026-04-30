@@ -39,7 +39,9 @@ function getChannelOrThrow(mastra: any, platform: string) {
 }
 
 function assertAgentExists(mastra: any, agentId: string) {
-  const agent = mastra.getAgent?.(agentId);
+  // Use getAgentById since route params use the agent's .id (e.g. "slack-demo-agent"),
+  // not the registration key (e.g. "slackDemoAgent").
+  const agent = mastra.getAgentById?.(agentId);
   if (!agent) {
     throw new HTTPException(404, {
       message: `Agent "${agentId}" not found`,
